@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Step Form with Progress Line & Numbers</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      position: relative;
+    }
+
+    /* ---- Progress bar container ---- */
+    .progressbar {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 30px;
+      counter-reset: step;
+    }
+
+    .progressbar::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: #e0e0e0;
+      border-radius: 5px;
+      z-index: 0;
+    }
+
+    .progress {
+      position: absolute;
+      top: 15px;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #007bff, #00c6ff);
+      border-radius: 5px;
+      z-index: 1;
+      width: 3%;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .progressbar li {
+      list-style: none;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: calc(100% / 9); /* Adjust dynamically based on step count */
+      color: gray;
+      font-size: 12px;
+    }
+
+    .progressbar li::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 30px;
+      height: 30px;
+      border: 2px solid gray;
+      display: block;
+      text-align: center;
+      margin: 0 auto 8px auto;
+      border-radius: 50%;
+      line-height: 28px;
+      background-color: #fff;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .progressbar li.active {
+      color: #007bff;
+    }
+
+    .progressbar li.active::before {
+      border-color: #007bff;
+      background-color: #007bff;
+      color: #fff;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .step label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .step input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .buttons button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+      margin-top: 5px;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .buttons button[disabled] {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 480px) {
+      .progressbar li {
+        font-size: 10px;
+      }
+
+      .buttons button {
+        padding: 8px 10px;
+        font-size: 14px;
+        min-width: 100px;
+      }
+
+      .form-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <ul class="progressbar">
+      <div class="progress" id="progress"></div>
+      <li class="active">Step 1</li>
+      <li>Step 2</li>
+      <li>Step 3</li>
+      <li>Step 4</li>
+      <li>Step 5</li>
+      <li>Step 6</li>
+      <li>Step 7</li>
+    </ul>
+
+    <form id="multiStepForm">
+      <!-- Step 1 -->
+      <div class="step active">
+        <h3>Personal Info</h3>
+        <label>Name:</label>
+        <input type="text" required>
+        <label>Email:</label>
+        <input type="email" required>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step">
+        <h3>Address</h3>
+        <label>City:</label>
+        <input type="text" required>
+        <label>Country:</label>
+        <input type="text" required>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step">
+        <h3>Profile</h3>
+        <label>Username:</label>
+        <input type="text" required>
+        <label>Phone:</label>
+        <input type="text" required>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step">
+        <h3>Preferences</h3>
+        <label>Hobbies:</label>
+        <input type="text" required>
+        <label>Interests:</label>
+        <input type="text" required>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step">
+        <h3>Security</h3>
+        <label>Password:</label>
+        <input type="password" required>
+        <label>Confirm Password:</label>
+        <input type="password" required>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="step">
+        <h3>Other Info</h3>
+        <label>Occupation:</label>
+        <input type="text" required>
+        <label>Age:</label>
+        <input type="number" required>
+      </div>
+
+      <!-- Step 7 -->
+      <div class="step">
+        <h3>Confirm</h3>
+        <p>Review your info and submit.</p>
+        <button type="submit">Submit</button>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="prevBtn" disabled>Previous</button>
+        <button type="button" id="nextBtn">Next</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll(".step");
+    const circles = document.querySelectorAll(".progressbar li");
+    const progress = document.getElementById("progress");
+    const nextBtn = document.getElementById("nextBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    let currentStep = 0;
+
+    function updateForm() {
+      steps.forEach((step, i) => step.classList.toggle("active", i === currentStep));
+      circles.forEach((circle, i) => circle.classList.toggle("active", i <= currentStep));
+      const progressPercent = (currentStep / (steps.length - 1)) * 100;
+      progress.style.width = progressPercent + "%";
+
+      prevBtn.disabled = currentStep === 0;
+      nextBtn.textContent = currentStep === steps.length - 1 ? "Finish" : "Next";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentStep < steps.length - 1) {
+        currentStep++;
+        updateForm();
+      } else {
+        document.getElementById("multiStepForm").submit();
+      }
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        updateForm();
+      }
+    });
+  </script>
+</body>
+
+</html>
